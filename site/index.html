@@ -7,15 +7,18 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Proposal: website for Ufanisi Beauty College</title>
 <meta name="theme-color" content="#3b0a2a">
+<script>
+  // Motion is on unless this device asks for less of it.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+</script>
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<p class="proposal" data-demo-only>Proposal, not the official site of Ufanisi Beauty College</p>
-
-<div class="hero">
+<div class="bar">
+  <p class="proposal" data-demo-only>Proposal, not the official site of Ufanisi Beauty College</p>
   <header class="wrap top">
     <a class="name" href="#home">Ufanisi Beauty College</a>
     <nav aria-label="Sections">
@@ -26,31 +29,51 @@
       <a href="#visit">Visit</a>
     </nav>
   </header>
-  <section class="wrap hero-body" id="home">
+  <div class="progress" aria-hidden="true"></div>
+</div>
+
+<div class="hero" id="home">
+  <section class="wrap hero-body">
     <div class="hero-text">
-      <h1>We teach cosmetology and nothing else</h1>
-      <p>One subject means every student gets our full attention. Come and see us at Mirema Junction Mall in Zimmerman, Nairobi.</p>
+      <p class="name name-small-screens">Ufanisi Beauty College</p>
+      <h1><span>We</span> <span>teach</span> <span>cosmetology</span> <span>and</span> <span>nothing</span> <span>else</span></h1>
+      <p class="intro">One subject means every student gets our full attention. Come and see us at Mirema Junction Mall in Zimmerman, Nairobi.</p>
       <p class="actions">
         <a class="button" href="#apply">Apply</a>
         <a class="plain" href="#visit">Find us</a>
       </p>
     </div>
-    <img class="braids" src="braids.svg" alt="" width="760" height="1000">
+    <button class="braids" id="braids" type="button" aria-label="Plait the hair again"></button>
   </section>
+</div>
+
+<div class="tools">
+  <div class="belt" aria-hidden="true">
+    <div class="belt-items" id="belt">
+      <div>
+        <svg viewBox="0 0 60 60"><path d="M6 14H54V26H6ZM8 26H12V50H8ZM16 26H20V50H16ZM24 26H28V50H24ZM32 26H36V50H32ZM40 26H44V50H40ZM48 26H52V50H48Z"/></svg>
+        <svg viewBox="0 0 60 60"><g class="snip-a"><path d="M10 4L34 34L29 38L8 8Z"/><circle cx="40" cy="46" r="8" fill="none" stroke="currentColor" stroke-width="5"/></g><g class="snip-b"><path d="M50 4L26 34L31 38L52 8Z"/><circle cx="20" cy="46" r="8" fill="none" stroke="currentColor" stroke-width="5"/></g></svg>
+        <svg viewBox="0 0 60 60"><path d="M24 3H36L38 26H22ZM16 29H44Q48 29 48 34V52Q48 57 43 57H17Q12 57 12 52V34Q12 29 16 29Z"/></svg>
+        <svg viewBox="0 0 60 60"><path d="M4 14H36Q50 14 50 25T36 36H30L34 56H22L18 36H14L4 32ZM53 18L58 15V35L53 32Z"/></svg>
+        <svg viewBox="0 0 60 60"><path d="M30 2Q42 10 38 24H22Q18 12 30 2ZM22 27H38V35H22ZM24 38H36L33 58H27Z"/></svg>
+      </div>
+    </div>
+  </div>
+  <button id="motion" type="button" hidden>Pause animations</button>
 </div>
 
 <main id="main">
   <section class="wrap split" id="course">
     <div>
       <h2>The course</h2>
-      <p>Cosmetology is all we teach. Before you sign up anywhere, get clear answers to these.</p>
+      <p>Cosmetology is all we teach. If something isn't confirmed yet, tap Ask and we'll write the question for you.</p>
     </div>
     <dl class="facts">
-      <div><dt>What you learn</dt><dd data-detail="course.content"></dd></div>
-      <div><dt>How long it takes</dt><dd data-detail="course.length"></dd></div>
-      <div><dt>What you need to join</dt><dd data-detail="course.entry"></dd></div>
-      <div><dt>Who examines you</dt><dd data-detail="course.examiner"></dd></div>
-      <div><dt>TVETA registration</dt><dd data-detail="course.registration"></dd></div>
+      <div><dt>What you learn</dt><dd data-detail="course.content" data-ask="What will I learn on the course?"></dd></div>
+      <div><dt>How long it takes</dt><dd data-detail="course.length" data-ask="How long is the course?"></dd></div>
+      <div><dt>What you need to join</dt><dd data-detail="course.entry" data-ask="What do I need to join?"></dd></div>
+      <div><dt>Who examines you</dt><dd data-detail="course.examiner" data-ask="Who examines the course?"></dd></div>
+      <div><dt>TVETA registration</dt><dd data-detail="course.registration" data-ask="Are you registered with TVETA?"></dd></div>
     </dl>
   </section>
 
@@ -59,21 +82,21 @@
       <div>
         <h2>Fees and intakes</h2>
         <p>The whole cost, line by line, so nothing surprises you after you join.</p>
-        <p class="intake">Next intake: <strong data-detail="nextIntake"></strong></p>
+        <p class="intake">Next intake: <strong data-detail="nextIntake" data-ask="When is the next intake?"></strong></p>
       </div>
       <dl class="facts prices">
-        <div><dt>Tuition</dt><dd data-detail="fees.tuition"></dd></div>
-        <div><dt>Kit</dt><dd data-detail="fees.kit"></dd></div>
-        <div><dt>Uniform</dt><dd data-detail="fees.uniform"></dd></div>
-        <div><dt>Products</dt><dd data-detail="fees.products"></dd></div>
-        <div><dt>Exams</dt><dd data-detail="fees.exams"></dd></div>
+        <div><dt>Tuition</dt><dd data-detail="fees.tuition" data-ask="How much is tuition?"></dd></div>
+        <div><dt>Kit</dt><dd data-detail="fees.kit" data-ask="How much is the kit?"></dd></div>
+        <div><dt>Uniform</dt><dd data-detail="fees.uniform" data-ask="How much is the uniform?"></dd></div>
+        <div><dt>Products</dt><dd data-detail="fees.products" data-ask="How much are the products?"></dd></div>
+        <div><dt>Exams</dt><dd data-detail="fees.exams" data-ask="How much are the exam fees?"></dd></div>
       </dl>
     </div>
   </section>
 
   <section class="wrap" id="gallery">
     <h2>Student work</h2>
-    <p id="gallery-note">Photos of real student work will go here.</p>
+    <p id="gallery-note">Photos of real student work will go here. Until then, tap a nail to repaint it.</p>
     <ul class="nails" id="gallery-list"></ul>
   </section>
 
@@ -81,7 +104,7 @@
     <div class="wrap split">
       <div>
         <h2>Apply on WhatsApp</h2>
-        <p>Fill this in and we'll write the message for you. You can read it before you send it.</p>
+        <p>Fill this in and watch your message write itself. You can read it before you send it.</p>
       </div>
       <form id="apply-form" novalidate>
         <p id="form-note">This form needs JavaScript to work.</p>
@@ -97,13 +120,22 @@
         </div>
         <div class="field">
           <label for="intake">When you'd like to start (optional)</label>
+          <div class="chips" id="chips" hidden>
+            <button type="button">As soon as possible</button>
+            <button type="button">In a few months</button>
+            <button type="button">Not sure yet</button>
+          </div>
           <input id="intake" name="intake" maxlength="100">
         </div>
         <div class="field">
           <label for="questions">Your questions (optional)</label>
           <textarea id="questions" name="questions" rows="4" maxlength="1000"></textarea>
         </div>
-        <button class="button" type="submit" disabled>Write my message</button>
+        <div class="draft">
+          <p class="draft-title">Your message</p>
+          <p class="bubble" id="draft">Hello Ufanisi Beauty College, I'd like to apply.</p>
+        </div>
+        <button class="button" type="submit" disabled>Open in WhatsApp</button>
       </form>
     </div>
   </section>
@@ -111,13 +143,14 @@
   <section class="wrap split" id="visit">
     <div>
       <h2>Visit us</h2>
+      <svg class="pin" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 0C8 0 0 9 0 20C0 34 20 52 20 52S40 34 40 20C40 9 32 0 20 0ZM20 13A7 7 0 1 1 20 27A7 7 0 1 1 20 13Z"/></svg>
       <address id="address"></address>
       <p><a class="plain" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
     </div>
     <dl class="facts">
       <div><dt>Phone and WhatsApp</dt><dd id="phones"></dd></div>
-      <div><dt>Opening hours</dt><dd data-detail="hours"></dd></div>
-      <div><dt>Email</dt><dd data-detail="email"></dd></div>
+      <div><dt>Opening hours</dt><dd data-detail="hours" data-ask="What are your opening hours?"></dd></div>
+      <div><dt>Email</dt><dd data-detail="email" data-ask="What is your email address?"></dd></div>
     </dl>
   </section>
 </main>
@@ -132,6 +165,7 @@
 </dialog>
 
 <script src="details.js"></script>
+<script src="braids.js"></script>
 <script src="enquiry.js"></script>
 <script src="main.js"></script>
 </body>

@@ -11,8 +11,8 @@ let browser;
 test.before(async () => { browser = await chromium.launch(); });
 test.after(() => browser.close());
 
-async function open({ live = false, blockScripts = false, width = 390 } = {}) {
-  const context = await browser.newContext({ viewport: { width, height: 800 } });
+async function open({ live = false, blockScripts = false, width = 390, reducedMotion = "no-preference" } = {}) {
+  const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion });
   const page = await context.newPage();
   page.outside = [];
   context.on("request", (r) => { if (/^https?:/.test(r.url())) page.outside.push(r.url()); });
@@ -31,6 +31,7 @@ async function fill(page, answers) {
 }
 const BANNER = "Proposal, not the official site of Ufanisi Beauty College";
 
+test.describe("page", { concurrency: 4 }, () => {
 test("demo: marked as a proposal, even after scrolling", async () => {
   const page = await open();
   assert.match(await page.title(), /^Proposal/);
@@ -76,6 +77,7 @@ test("if scripts fail, the proposal marking stays and the form can't submit", as
   const page = await open({ blockScripts: true });
   assert.equal(await page.getByText(BANNER, { exact: true }).isVisible(), true);
   assert.equal(await page.locator("#apply-form [type=submit]").isDisabled(), true);
+  assert.equal(await page.locator("#visit").evaluate((el) => getComputedStyle(el.querySelector("h2")).opacity), "1");
 });
 
 test("live: banner gone, calling and WhatsApp work", async () => {
@@ -98,4 +100,62 @@ test("no sideways scrolling, and unknown facts say so", async () => {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px`);
     assert.equal(await page.locator("#fees .tbc").first().innerText(), "To be confirmed");
   }
+});
+
+test("Ask turns an unknown fact into a ready question", async () => {
+  const page = await open();
+  await page.getByRole("button", { name: "Ask: How long is the course?" }).click();
+  assert.equal(await page.locator("#preview-message").innerText(), "Hello Ufanisi Beauty College, I have a question: How long is the course?");
+});
+
+test("the message writes itself while the form is filled in", async () => {
+  const page = await open();
+  await page.fill("#name", "Test Student");
+  await page.getByRole("button", { name: "In a few months" }).click();
+  assert.equal(await page.inputValue("#intake"), "In a few months");
+  assert.match(await page.locator("#draft").innerText(), /Name: Test Student\nPreferred intake: In a few months/);
+});
+
+test("start-date buttons respond even straight after a jump", async () => {
+  const page = await open();
+  for (const name of ["As soon as possible", "In a few months", "Not sure yet"]) {
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.getByRole("button", { name }).click();
+    assert.equal(await page.inputValue("#intake"), name);
+  }
+});
+
+test("menu marks the section on screen", async () => {
+  const page = await open({ reducedMotion: "reduce" });
+  for (const name of ["Fees", "Visit"]) {
+    await page.locator("nav").getByText(name).click();
+    await page.waitForFunction((n) => document.querySelector("nav [aria-current]")?.textContent === n, name, { timeout: 3000 });
+  }
+});
+
+const moving = (page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
+const hidden = (page) => page.evaluate(() => [...document.querySelectorAll(".enter")].filter((el) => getComputedStyle(el).opacity !== "1").length);
+
+test("devices that ask for less motion get a still, complete page", async () => {
+  const page = await open({ reducedMotion: "reduce" });
+  assert.equal(await moving(page), 0);
+  assert.equal(await hidden(page), 0);
+});
+
+test("animations can be paused, which also reveals everything", async () => {
+  const page = await open();
+  assert.ok((await moving(page)) > 0);
+  assert.ok((await hidden(page)) > 0);
+  await page.getByRole("button", { name: "Pause animations" }).click();
+  await page.waitForTimeout(400); // colour changes already under way may finish
+  assert.equal(await moving(page), 0);
+  assert.equal(await hidden(page), 0);
+});
+
+test("everything is visible after scrolling through", async () => {
+  const page = await open();
+  for (let i = 0; i < 40; i++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(40); }
+  await page.waitForTimeout(1500);
+  assert.equal(await hidden(page), 0);
+});
 });

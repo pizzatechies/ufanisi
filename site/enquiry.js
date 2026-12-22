@@ -4,6 +4,10 @@ const Enquiry = {
     return "Hello Ufanisi Beauty College, I'd like to know more about the cosmetology course.";
   },
 
+  questionMessage(question) {
+    return `Hello Ufanisi Beauty College, I have a question: ${question}`;
+  },
+
   applyMessage({ name, phone, intake, questions }) {
     const lines = [
       ["Name", name],
