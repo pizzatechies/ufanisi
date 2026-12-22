@@ -17,3 +17,9 @@ A pitch demo. The college has not commissioned or approved it.
    Then upload the `site` folder to any static host.
 
 Fonts: Bowlby One and Alegreya Sans, under the licences in `site/fonts/`.
+
+## Hosting
+
+GitHub Pages publishes this branch at https://pizzatechies.github.io/ufanisi/ after every push.
+The root `index.html` forwards visitors to `site/`. If the site goes live for real,
+delete its `robots` line too, or host the `site` folder by itself.
