@@ -9,13 +9,15 @@
   --hibiscus: #c4124f;
   --blush: #fde3e8;
   --white: #fff;
+  --kanga: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath fill='%23ffb81c' transform='rotate(0 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(45 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(90 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(135 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(180 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(225 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(270 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Cpath fill='%23ffb81c' transform='rotate(315 60 60)' d='M60 60Q43 36 60 20Q77 36 60 60Z'/%3E%3Ccircle cx='60' cy='60' r='9' fill='%23c4124f'/%3E%3Cpath fill='%23c4124f' transform='rotate(0 0 60)' d='M0 60Q-11 45.6 0 36Q11 45.6 0 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(60 0 60)' d='M0 60Q-11 45.6 0 36Q11 45.6 0 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(120 0 60)' d='M0 60Q-11 45.6 0 36Q11 45.6 0 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(180 0 60)' d='M0 60Q-11 45.6 0 36Q11 45.6 0 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(240 0 60)' d='M0 60Q-11 45.6 0 36Q11 45.6 0 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(300 0 60)' d='M0 60Q-11 45.6 0 36Q11 45.6 0 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(0 120 60)' d='M120 60Q109 45.6 120 36Q131 45.6 120 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(60 120 60)' d='M120 60Q109 45.6 120 36Q131 45.6 120 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(120 120 60)' d='M120 60Q109 45.6 120 36Q131 45.6 120 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(180 120 60)' d='M120 60Q109 45.6 120 36Q131 45.6 120 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(240 120 60)' d='M120 60Q109 45.6 120 36Q131 45.6 120 60Z'/%3E%3Cpath fill='%23c4124f' transform='rotate(300 120 60)' d='M120 60Q109 45.6 120 36Q131 45.6 120 60Z'/%3E%3Cpath fill='%23fde3e8' d='M0 0h20l-10 12zM0 120h20l-10-12z'/%3E%3Cpath fill='%23fde3e8' d='M20 0h20l-10 12zM20 120h20l-10-12z'/%3E%3Cpath fill='%23fde3e8' d='M40 0h20l-10 12zM40 120h20l-10-12z'/%3E%3Cpath fill='%23fde3e8' d='M60 0h20l-10 12zM60 120h20l-10-12z'/%3E%3Cpath fill='%23fde3e8' d='M80 0h20l-10 12zM80 120h20l-10-12z'/%3E%3Cpath fill='%23fde3e8' d='M100 0h20l-10 12zM100 120h20l-10-12z'/%3E%3C/svg%3E");
   --display: "Bowlby One", "Arial Black", sans-serif;
   --body: "Alegreya Sans", "Trebuchet MS", sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 8rem; }
-body { margin: 0; background: var(--white); color: var(--plum); font: 400 1.25rem/1.45 var(--body); padding-bottom: 5.5rem; }
+body { margin: 0; background: var(--white); color: var(--plum); font: 400 1.25rem/1.45 var(--body); }
+::selection { background: var(--hibiscus); color: var(--white); }
 h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; text-wrap: balance; }
 h1 { font-size: min(10.6vw, 4.9rem); text-wrap: wrap; }
 h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); }
@@ -28,6 +30,8 @@ a { color: inherit; text-underline-offset: .2em; }
 
 .bar { position: sticky; top: 0; z-index: 3; background: var(--marigold); }
 .proposal { margin: 0; max-width: none; padding: .5rem 1rem; background: var(--plum); color: var(--white); text-align: center; text-wrap: balance; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+
+.button:active { transform: translateY(.3rem); box-shadow: 0 0 0 var(--edge, #7d0a32); }
 
 /* Hero */
 .hero { background: var(--marigold); }
@@ -45,8 +49,10 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
 .hero-body { padding-top: 1.5rem; }
 .actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.75rem; }
 .braids { display: block; width: min(100%, 24rem); aspect-ratio: 760 / 1000; margin: 2rem auto 0; padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(calc(var(--lean, 0) * 5deg)); transform-origin: 50% 100%; }
-.braids svg { display: block; width: 100%; overflow: visible; }
+.braids svg { display: block; margin-bottom: -2px; width: 100%; overflow: visible; }
 .hero { overflow: hidden; }
+.hero-text { position: relative; z-index: 1; }
+.halo { pointer-events: none; }
 
 /* Belt of salon tools */
 .tools { display: flex; align-items: center; background: var(--hibiscus); color: var(--white); }
@@ -54,24 +60,37 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
 .belt-items { display: flex; width: max-content; }
 .belt-items > div { display: flex; }
 .belt svg { width: 2.6rem; margin: .8rem 1.6rem; fill: currentColor; overflow: visible; }
-#motion { border: 0; padding: .9rem 1.25rem; align-self: stretch; background: var(--plum); color: var(--white); font: 700 1.05rem/1.2 var(--body); cursor: pointer; }
+#motion { order: -1; position: relative; border: 0; padding: .9rem 1.25rem; align-self: stretch; background: var(--plum); color: var(--white); font: 700 1.05rem/1.2 var(--body); cursor: pointer; }
 
-.button { display: inline-block; border: 0; border-radius: 999px; padding: .75rem 1.6rem; background: var(--hibiscus); color: var(--white); font: 700 1.25rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
-.button:hover { background: var(--plum); }
-.button:disabled { background: #7d6673; cursor: not-allowed; }
-.plain { font-weight: 700; }
+.button { display: inline-block; border: 0; border-radius: 999px; padding: .75rem 1.6rem; background: var(--hibiscus); color: var(--white); font: 700 1.25rem/1.2 var(--body); text-decoration: none; cursor: pointer; box-shadow: 0 .3rem 0 var(--edge, #7d0a32); }
+.button:hover { background: #d91a5d; }
+.button:disabled { background: #7d6673; --edge: #5d4a55; cursor: not-allowed; }
+.plain { font-weight: 700; text-decoration: underline 3px var(--hibiscus); text-underline-offset: .3em; }
 
 /* Sections */
 main > section { padding-block: 5rem; }
 .split { display: grid; gap: 2rem; }
 .facts { margin: 0; }
 .facts div { position: relative; padding-block: .9rem; }
-.facts div::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--plum); transform-origin: 0 50%; }
-.facts dt { font-weight: 700; }
+.facts div::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: radial-gradient(circle, var(--hibiscus) 2px, transparent 2.3px) 0 0 / 10px 4px; transform-origin: 0 50%; }
+.facts dt { font: 400 1.05rem/1.5 var(--display); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
-.prices div { display: flex; justify-content: space-between; gap: 1rem; }
+.prices div { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .prices dd { text-align: right; }
-.fees { background: var(--blush); }
+.fees { background: var(--blush); --surface: var(--blush); }
+.visit { background: var(--marigold); --surface: var(--marigold); }
+.visit .ask { color: var(--plum); }
+.visit .ask:hover { background: var(--plum); border-color: var(--plum); color: var(--white); }
+
+/* Scalloped edge along the top of each coloured section */
+.fees, .apply, .visit { position: relative; }
+.fees::before, .apply::before, .visit::before { content: ""; position: absolute; inset: -1.2rem 0 auto; height: 1.25rem; background: radial-gradient(circle at 50% 100%, var(--surface) 1.18rem, transparent 1.22rem) 50% 0 / 2.4rem 1.25rem repeat-x; }
+
+/* Price list, torn off along a scalloped edge */
+.prices { padding: 1rem 1.1rem 2.75rem; border-radius: 1.5rem 1.5rem 0 0; background: var(--white); mask: linear-gradient(#000 0 0) top / 100% calc(100% - 1rem) no-repeat, radial-gradient(circle at 50% 0, #000 .95rem, transparent 1rem) 50% 100% / 2rem 1rem round no-repeat; mask-repeat: no-repeat, round no-repeat; }
+.prices div:last-child::after { display: none; }
+
+.kanga { height: 7.5rem; background: var(--plum) var(--kanga) 50% 0 / 7.5rem 7.5rem repeat-x; }
 .intake { font-size: 1.4rem; }
 .ask { margin-left: .5rem; border: 2px solid currentColor; border-radius: 999px; padding: .3rem .9rem; background: transparent; color: var(--hibiscus); font: 700 1.05rem/1.2 var(--body); cursor: pointer; }
 .ask:hover { background: var(--hibiscus); border-color: var(--hibiscus); color: var(--white); }
@@ -85,8 +104,8 @@ address { margin-top: 1rem; font-size: 1.4rem; font-style: normal; line-height: 
 .nail, .nails img { --shape: 50% 50% 38% 38% / 34% 34% 14% 14%; position: relative; display: block; width: 100%; aspect-ratio: 1 / 2.1; margin-bottom: .6rem; padding: 0; border: 0; overflow: hidden; border-radius: var(--shape); background: #f0c4ae; cursor: pointer; object-fit: cover; }
 .nails li:nth-child(even) > * { --shape: 50% 50% 38% 38% / 60% 60% 14% 14%; }
 .nails li:nth-child(5n + 3) > * { --shape: 18% 18% 38% 38% / 8% 8% 14% 14%; }
-.polish { position: absolute; inset: 0; background: var(--colour); }
-.polish::after { content: ""; position: absolute; inset: 8% auto 22% 20%; width: 11%; border-radius: 99px; background: rgb(255 255 255 / .45); }
+.polish { position: absolute; inset: 0; background: linear-gradient(97deg, rgb(0 0 0 / .28), transparent 26%, rgb(255 255 255 / .16) 58%, transparent 72%, rgb(0 0 0 / .3)), linear-gradient(transparent 70%, rgb(0 0 0 / .18)), var(--colour); }
+.polish::after { content: ""; position: absolute; inset: 15% auto 32% 20%; width: 13%; border-radius: 60% 40% 50% 50% / 30% 20% 60% 70%; background: linear-gradient(rgb(255 255 255 / .9), rgb(255 255 255 / .12)); filter: blur(1px); }
 .polish-0 { --colour: var(--hibiscus); }
 .polish-1 { --colour: var(--marigold); }
 .polish-2 { --colour: var(--plum); }
@@ -94,12 +113,12 @@ address { margin-top: 1rem; font-size: 1.4rem; font-style: normal; line-height: 
 .polish-4 { --colour: #7a2a8c; }
 
 /* Apply */
-.apply { background: var(--plum); color: var(--white); }
+.apply { --surface: var(--plum); color: var(--white); background: linear-gradient(rgb(59 10 42 / .93) 0 0), var(--kanga) 50% 0 / 7.5rem, var(--plum); }
 .apply :focus-visible { outline-color: var(--marigold); box-shadow: none; }
 #apply-form > p { margin: 0 0 1.25rem; }
 .field { margin-bottom: 1.25rem; }
 label { display: block; font-weight: 700; margin-bottom: .3rem; }
-input, textarea { width: 100%; border: 2px solid var(--white); border-radius: .5rem; padding: .7rem .8rem; background: var(--white); color: var(--plum); font: inherit; }
+input, textarea { width: 100%; border: 2px solid var(--white); border-radius: .8rem; padding: .7rem 1rem; background: var(--white); color: var(--plum); font: inherit; }
 textarea { resize: vertical; display: block; }
 [aria-invalid] { border-color: var(--marigold); box-shadow: 0 0 0 2px var(--marigold); }
 .error { margin-top: .35rem; color: var(--marigold); font-weight: 700; }
@@ -110,12 +129,12 @@ textarea { resize: vertical; display: block; }
 .chips button:hover { background: var(--white); color: var(--plum); }
 .draft { margin: 2rem 0 1.5rem; }
 .draft-title { margin: 0 0 .4rem; font-weight: 700; }
-.draft .bubble { margin: 0; color: var(--plum); transform-origin: 100% 100%; }
+.draft .bubble { box-shadow: .4rem .4rem 0 var(--hibiscus); margin: 0; color: var(--plum); transform-origin: 100% 100%; }
 .apply .button:hover:enabled { background: var(--marigold); color: var(--plum); }
 
-.whatsapp { position: fixed; right: 1rem; bottom: 1rem; z-index: 2; box-shadow: 0 0 0 3px var(--white); }
+.whatsapp { position: fixed; right: 1rem; bottom: 1.25rem; z-index: 2; border: 3px solid var(--white); }
 
-dialog { width: min(100% - 2rem, 30rem); border: 0; border-radius: 1rem; padding: 1.75rem; color: var(--plum); }
+dialog { width: min(100% - 2rem, 30rem); border: 0; border-radius: 1.5rem; padding: 3.5rem 1.75rem 2rem; background: var(--kanga) 50% -3.1rem / 5rem repeat-x, linear-gradient(var(--plum) 1.9rem, var(--white) 0); color: var(--plum); }
 dialog::backdrop { background: rgb(59 10 42 / .75); }
 dialog h2 { font-size: 1.6rem; }
 dialog form { margin-top: 1.25rem; }
@@ -124,6 +143,9 @@ dialog form { margin-top: 1.25rem; }
 
 @media (min-width: 56rem) {
   .split { grid-template-columns: 5fr 6fr; gap: 5rem; }
+  .split > :first-child { position: sticky; top: 10rem; align-self: start; }
+  .prices { padding-inline: 2.25rem; }
+  .facts dt { font-size: 1.2rem; }
   h1 { font-size: min(6.1vw, 5rem); }
   .top .name { display: block; }
   .hero-text .name { display: none; }
@@ -137,6 +159,8 @@ dialog form { margin-top: 1.25rem; }
   .nail, .nails img { aspect-ratio: 1 / 1.75; }
 }
 
+main > .visit { padding-bottom: 7rem; }
+
 /* On phones, move the WhatsApp button out of the way while someone types */
 @media (max-width: 55.99rem) {
   body:has(#apply-form :is(input, textarea):focus) .whatsapp { translate: 0 200%; visibility: hidden; }
@@ -147,7 +171,7 @@ dialog form { margin-top: 1.25rem; }
 .anim.gliding { scroll-behavior: smooth; }
 .anim :is(.button, .ask, .chips button, .plain, nav a::after, .whatsapp, .braids, .facts dt, input, textarea) { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), translate .3s, visibility .3s, background-color .2s, color .2s, box-shadow .2s; }
 .anim :is(.button, .ask, .chips button):hover { transform: scale(1.06) rotate(-1.5deg); }
-.anim :is(.button, .ask, .chips button):active { transform: scale(.93); }
+.anim :is(.ask, .chips button):active { transform: scale(.93); }
 .anim .facts > div:hover dt { transform: translateX(.4rem); }
 .anim :is(input, textarea):focus { transform: scale(1.015); }
 
@@ -163,6 +187,9 @@ dialog form { margin-top: 1.25rem; }
 .anim .braids svg { animation: rise .6s both; }
 .anim .strand { transform-box: fill-box; transform-origin: 50% 0; animation: strand .3s var(--d) both; }
 .anim .cuff { animation: fade .25s var(--d) both; }
+.anim .halo { transform-origin: 380px 340px; animation: turn 120s linear infinite; }
+.anim .halo-back { animation-direction: reverse; }
+.anim .kanga { animation: cloth 30s linear infinite; }
 .anim .sway { transform-origin: 380px 600px; animation: sway 4s 2.8s ease-in-out infinite; }
 .anim .earring { animation: sway 2.4s ease-in-out infinite; }
 .anim .belt-items { animation: belt 40s linear infinite; }
@@ -195,6 +222,8 @@ dialog form { margin-top: 1.25rem; }
 .anim dialog[open]::backdrop { animation: fade .3s; }
 .anim dialog[open] .bubble { transform-origin: 100% 100%; animation: bubble .45s .25s cubic-bezier(.3, 1.5, .5, 1) both; }
 
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes cloth { to { background-position-x: calc(50% + 7.5rem); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
 @keyframes slide { from { transform: translateX(-1.5rem); } }

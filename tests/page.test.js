@@ -152,6 +152,15 @@ test("animations can be paused, which also reveals everything", async () => {
   assert.equal(await hidden(page), 0);
 });
 
+test("sections skipped by a jump appear when scrolling back up", async () => {
+  const page = await open();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  for (let i = 0; i < 40; i++) { await page.mouse.wheel(0, -300); await page.waitForTimeout(40); }
+  await page.waitForTimeout(1500);
+  assert.equal(await hidden(page), 0);
+});
+
 test("everything is visible after scrolling through", async () => {
   const page = await open();
   for (let i = 0; i < 40; i++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(40); }

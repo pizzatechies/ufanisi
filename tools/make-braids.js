@@ -45,8 +45,22 @@ const plait = (curve, width, from, seconds) =>
 const earring = (x) =>
   `<g class="earring" style="transform-origin:${x}px 478px"><circle cx="${x}" cy="502" r="22" fill="none" stroke="${WHITE}" stroke-width="7"/></g>`;
 
+// Kanga-style halo behind the head: rings of petals and dots.
+const ring = (count, inner, outer, width, colour, offset = 0) =>
+  Array.from({ length: count }, (_, i) => {
+    const mid = (inner + outer) / 2;
+    return `<path fill="${colour}" transform="rotate(${n((360 / count) * (i + offset))} 380 340)" d="M380 ${340 - inner}Q${380 - width} ${340 - mid} 380 ${340 - outer}Q${380 + width} ${340 - mid} 380 ${340 - inner}Z"/>`;
+  }).join("");
+const dots = (count, radius, size, colour) =>
+  Array.from({ length: count }, (_, i) => {
+    const a = (2 * Math.PI * (i + 0.5)) / count;
+    return `<circle fill="${colour}" cx="${n(380 + radius * Math.sin(a))}" cy="${n(340 - radius * Math.cos(a))}" r="${size}"/>`;
+  }).join("");
+
 const G = [380, 590], ROWS = 9;
 const parts = [
+  `<g class="halo">${ring(24, 325, 435, 34, "#ff9d0a")}${dots(24, 420, 9, HIBISCUS)}</g>`,
+  `<g class="halo halo-back">${ring(36, 455, 545, 26, "#ffa61a")}${dots(36, 570, 6, "#ff9d0a")}</g>`,
   // shoulders, neck, ears, head
   `<path fill="${HIBISCUS}" d="M0 1000C10 850 110 800 270 770L490 770C650 800 750 850 760 1000Z"/>`,
   `<path fill="${SHADE}" d="M285 560V740C285 830 475 830 475 740V560Z"/>`,
