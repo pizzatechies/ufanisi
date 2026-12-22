@@ -177,6 +177,9 @@ dialog form { margin-top: 1.25rem; }
 .anim.ready .enter:not(.in) { opacity: 0; }
 .anim.ready .enter.in { animation: rise .55s calc(var(--order, 0) * 80ms) both; }
 .anim.ready h2.enter.in { animation: none; }
+/* Things people tap must not move under their finger: they fade, and only the label slides */
+.anim.ready :is(.field, .facts > div, .apply .button).enter.in { animation-name: fade; }
+.anim.ready .in > :is(label, dt) { animation: slide .6s calc(var(--order, 0) * 80ms) both; }
 .anim.ready h2.in span { display: inline-block; animation: stamp .55s calc(var(--i) * 90ms) cubic-bezier(.3, 1.5, .5, 1) both; }
 .anim.ready .facts .in::after { animation: draw .7s calc(var(--order, 0) * 80ms + .2s) both; }
 .anim.ready .pin.in { animation: pin .9s .2s both; }
@@ -194,6 +197,7 @@ dialog form { margin-top: 1.25rem; }
 
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
+@keyframes slide { from { transform: translateX(-1.5rem); } }
 @keyframes stamp { from { opacity: 0; transform: translateY(60%) rotate(-7deg) scale(.8); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(5rem) scale(.85); } }
 @keyframes strand { from { opacity: 0; transform: scale(.1); } }
