@@ -175,7 +175,7 @@
     });
     h2.replaceChildren(...words.flatMap((span, i) => (i ? [" ", span] : [span])));
   });
-  const entering = document.querySelectorAll("main h2, main p:not(.error), address, .pin, .facts > div, .nails li, .field, .draft, #apply-form > .button");
+  const entering = document.querySelectorAll("main h2, main p:not(.error, .draft p), address, .pin, .facts > div, .nails li, .field, .draft, #apply-form > .button");
   const seen = new IntersectionObserver((entries) => {
     entries.filter((e) => e.isIntersecting).forEach((e, i) => {
       e.target.style.setProperty("--order", i);
@@ -187,6 +187,10 @@
     el.classList.add("enter");
     seen.observe(el);
   });
+
+  // Looping decorations rest while they are off screen
+  const loops = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("away", !e.isIntersecting)));
+  document.querySelectorAll(".hero, .tools, .kanga").forEach((el) => loops.observe(el));
 
   const root = document.documentElement;
   const label = () => { $("motion").textContent = root.classList.contains("anim") ? "Pause animations" : "Play animations"; };

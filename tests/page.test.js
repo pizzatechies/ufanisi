@@ -136,6 +136,44 @@ test("menu marks the section on screen", async () => {
 const moving = (page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
 const hidden = (page) => page.evaluate(() => [...document.querySelectorAll(".enter")].filter((el) => getComputedStyle(el).opacity !== "1").length);
 
+test("every looping animation moves, and rests off screen", async () => {
+  const page = await open({ width: 1280 }); // wide enough to see the tools strip straight away
+  await page.waitForTimeout(2900);
+  const sample = () => page.evaluate(() =>
+    [[".halo"], [".sway"], [".earring"], [".belt-items"], [".belt svg"], [".snip-a"], [".kanga", "::before"], [".whatsapp", "::before"]]
+      .map(([sel, pseudo]) => getComputedStyle(document.querySelector(sel), pseudo).transform));
+  const hero = [await sample()];
+  for (let i = 0; i < 4; i++) { await page.waitForTimeout(350); hero.push(await sample()); }
+  const moved = (list, i) => new Set(list.map((s) => s[i])).size > 1;
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].filter((i) => !moved(hero, i)), [6], "only the footer cloth rests at the top");
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(300);
+  const footer = [await sample()];
+  for (let i = 0; i < 4; i++) { await page.waitForTimeout(350); footer.push(await sample()); }
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].filter((i) => !moved(footer, i)), [0, 1, 2, 3, 4, 5], "hero and tools rest at the bottom");
+});
+
+test("one-off animations play each time they are triggered", async () => {
+  const page = await open();
+  await page.evaluate(() => {
+    window.played = [];
+    addEventListener("animationstart", (e) => played.push(e.animationName), true);
+  });
+  const plays = async (name, act) => {
+    for (let round = 0; round < 2; round++) {
+      await page.waitForTimeout(700);
+      await page.evaluate(() => { played.length = 0; });
+      await act(round);
+      await page.waitForFunction((n) => played.includes(n), name, { timeout: 3000 });
+    }
+  };
+  await plays("pop", (round) => page.fill("#questions", `Hello ${round}`));
+  await plays("shake", () => page.click("#apply-form [type=submit]"));
+  await plays("paint", () => page.locator(".nail").first().click());
+  await plays("bubble", async () => { await page.click("#whatsapp"); await page.waitForTimeout(500); await page.getByRole("button", { name: "Close" }).click(); });
+  await plays("strand", () => page.click("#braids"));
+});
+
 test("devices that ask for less motion get a still, complete page", async () => {
   const page = await open({ reducedMotion: "reduce" });
   assert.equal(await moving(page), 0);

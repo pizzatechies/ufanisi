@@ -48,11 +48,12 @@ nav a:hover::after, nav a[aria-current]::after { transform: scaleX(1); }
 .hero-text .intro { font-size: 1.4rem; line-height: 1.35; max-width: 25em; }
 .hero-body { padding-top: 1.5rem; }
 .actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.75rem; }
-.braids { display: block; width: min(100%, 24rem); aspect-ratio: 760 / 1000; margin: 2rem auto 0; padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(calc(var(--lean, 0) * 5deg)); transform-origin: 50% 100%; }
-.braids svg { display: block; margin-bottom: -2px; width: 100%; overflow: visible; }
+.braids { position: relative; display: block; width: min(100%, 24rem); aspect-ratio: 760 / 1000; margin: 2rem auto 0; padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(calc(var(--lean, 0) * 5deg)); transform-origin: 50% 100%; }
+.layer { position: absolute; inset: 0; width: 100%; height: calc(100% + 1px); overflow: visible; pointer-events: none; }
 .hero { overflow: hidden; }
 .hero-text { position: relative; z-index: 1; }
-.halo { pointer-events: none; }
+.halo { transform-origin: 50% 34%; }
+.sway { transform-origin: 50% 60%; }
 
 /* Belt of salon tools */
 .tools { display: flex; align-items: center; background: var(--hibiscus); color: var(--white); }
@@ -90,7 +91,8 @@ main > section { padding-block: 5rem; }
 .prices { padding: 1rem 1.1rem 2.75rem; border-radius: 1.5rem 1.5rem 0 0; background: var(--white); mask: linear-gradient(#000 0 0) top / 100% calc(100% - 1rem) no-repeat, radial-gradient(circle at 50% 0, #000 .95rem, transparent 1rem) 50% 100% / 2rem 1rem round no-repeat; mask-repeat: no-repeat, round no-repeat; }
 .prices div:last-child::after { display: none; }
 
-.kanga { height: 7.5rem; background: var(--plum) var(--kanga) 50% 0 / 7.5rem 7.5rem repeat-x; }
+.kanga { height: 7.5rem; overflow: hidden; background: var(--plum); }
+.kanga::before { content: ""; display: block; height: 100%; margin-left: -7.5rem; background: var(--kanga) 0 0 / 7.5rem 7.5rem repeat-x; }
 .intake { font-size: 1.4rem; }
 .ask { margin-left: .5rem; border: 2px solid currentColor; border-radius: 999px; padding: .3rem .9rem; background: transparent; color: var(--hibiscus); font: 700 1.05rem/1.2 var(--body); cursor: pointer; }
 .ask:hover { background: var(--hibiscus); border-color: var(--hibiscus); color: var(--white); }
@@ -184,13 +186,15 @@ main > .visit { padding-bottom: 7rem; }
 .anim .hero-text .intro { animation: rise .6s .6s both; }
 .anim .hero-text .actions { animation: rise .6s .75s both; }
 
-.anim .braids svg { animation: rise .6s both; }
+.anim .braids { animation: rise .6s backwards; }
+.anim .away, .anim .away * , .anim .away::before { animation-play-state: paused !important; }
 .anim .strand { transform-box: fill-box; transform-origin: 50% 0; animation: strand .3s var(--d) both; }
 .anim .cuff { animation: fade .25s var(--d) both; }
-.anim .halo { transform-origin: 380px 340px; animation: turn 120s linear infinite; }
+.anim :is(.halo, .sway, .earring, .belt-items) { will-change: transform; }
+.anim .halo { animation: turn 120s linear infinite; }
 .anim .halo-back { animation-direction: reverse; }
-.anim .kanga { animation: cloth 30s linear infinite; }
-.anim .sway { transform-origin: 380px 600px; animation: sway 4s 2.8s ease-in-out infinite; }
+.anim .kanga::before { animation: cloth 30s linear infinite; }
+.anim .sway { animation: sway 4s 2.8s ease-in-out infinite; }
 .anim .earring { animation: sway 2.4s ease-in-out infinite; }
 .anim .belt-items { animation: belt 40s linear infinite; }
 .anim .belt svg:nth-child(odd) { animation: wobble 2.4s ease-in-out infinite; }
@@ -223,7 +227,7 @@ main > .visit { padding-bottom: 7rem; }
 .anim dialog[open] .bubble { transform-origin: 100% 100%; animation: bubble .45s .25s cubic-bezier(.3, 1.5, .5, 1) both; }
 
 @keyframes turn { to { transform: rotate(360deg); } }
-@keyframes cloth { to { background-position-x: calc(50% + 7.5rem); } }
+@keyframes cloth { to { transform: translateX(7.5rem); } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(1.75rem); } }
 @keyframes slide { from { transform: translateX(-1.5rem); } }
@@ -239,6 +243,6 @@ main > .visit { padding-bottom: 7rem; }
 @keyframes pin { from { opacity: 0; transform: translateY(-5rem); } 55% { opacity: 1; transform: translateY(0) scale(1.15, .8); } 75% { transform: translateY(-.7rem); } }
 @keyframes paint { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes shine { from { opacity: 0; transform: translateY(40%); } }
-@keyframes pop { 40% { transform: scale(1.03); } }
+@keyframes pop { 40% { transform: scale(1.05) rotate(-.6deg); } }
 @keyframes bubble { from { opacity: 0; transform: scale(.3); } }
 @keyframes shake { 20%, 60% { transform: translateX(-.5rem); } 40%, 80% { transform: translateX(.5rem); } }
