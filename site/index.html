@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-KE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Going live: delete the next line, then set demo to false in details.js. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Proposal: website for Ufanisi Beauty College</title>
+<meta name="theme-color" content="#3b0a2a">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="proposal" data-demo-only>Proposal, not the official site of Ufanisi Beauty College</p>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="name" href="#home">Ufanisi Beauty College</a>
+    <nav aria-label="Sections">
+      <a href="#course">Course</a>
+      <a href="#fees">Fees</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#apply">Apply</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </header>
+  <section class="wrap hero-body" id="home">
+    <div class="hero-text">
+      <h1>We teach cosmetology and nothing else</h1>
+      <p>One subject means every student gets our full attention. Come and see us at Mirema Junction Mall in Zimmerman, Nairobi.</p>
+      <p class="actions">
+        <a class="button" href="#apply">Apply</a>
+        <a class="plain" href="#visit">Find us</a>
+      </p>
+    </div>
+    <img class="braids" src="braids.svg" alt="" width="760" height="1000">
+  </section>
+</div>
+
+<main id="main">
+  <section class="wrap split" id="course">
+    <div>
+      <h2>The course</h2>
+      <p>Cosmetology is all we teach. Before you sign up anywhere, get clear answers to these.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>What you learn</dt><dd data-detail="course.content"></dd></div>
+      <div><dt>How long it takes</dt><dd data-detail="course.length"></dd></div>
+      <div><dt>What you need to join</dt><dd data-detail="course.entry"></dd></div>
+      <div><dt>Who examines you</dt><dd data-detail="course.examiner"></dd></div>
+      <div><dt>TVETA registration</dt><dd data-detail="course.registration"></dd></div>
+    </dl>
+  </section>
+
+  <section class="fees" id="fees">
+    <div class="wrap split">
+      <div>
+        <h2>Fees and intakes</h2>
+        <p>The whole cost, line by line, so nothing surprises you after you join.</p>
+        <p class="intake">Next intake: <strong data-detail="nextIntake"></strong></p>
+      </div>
+      <dl class="facts prices">
+        <div><dt>Tuition</dt><dd data-detail="fees.tuition"></dd></div>
+        <div><dt>Kit</dt><dd data-detail="fees.kit"></dd></div>
+        <div><dt>Uniform</dt><dd data-detail="fees.uniform"></dd></div>
+        <div><dt>Products</dt><dd data-detail="fees.products"></dd></div>
+        <div><dt>Exams</dt><dd data-detail="fees.exams"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap" id="gallery">
+    <h2>Student work</h2>
+    <p id="gallery-note">Photos of real student work will go here.</p>
+    <ul class="nails" id="gallery-list"></ul>
+  </section>
+
+  <section class="apply" id="apply">
+    <div class="wrap split">
+      <div>
+        <h2>Apply on WhatsApp</h2>
+        <p>Fill this in and we'll write the message for you. You can read it before you send it.</p>
+      </div>
+      <form id="apply-form" novalidate>
+        <p id="form-note">This form needs JavaScript to work.</p>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Your phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="phone-error">
+          <p class="error" id="phone-error"></p>
+        </div>
+        <div class="field">
+          <label for="intake">When you'd like to start (optional)</label>
+          <input id="intake" name="intake" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="questions">Your questions (optional)</label>
+          <textarea id="questions" name="questions" rows="4" maxlength="1000"></textarea>
+        </div>
+        <button class="button" type="submit" disabled>Write my message</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap split" id="visit">
+    <div>
+      <h2>Visit us</h2>
+      <address id="address"></address>
+      <p><a class="plain" id="map" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+    <dl class="facts">
+      <div><dt>Phone and WhatsApp</dt><dd id="phones"></dd></div>
+      <div><dt>Opening hours</dt><dd data-detail="hours"></dd></div>
+      <div><dt>Email</dt><dd data-detail="email"></dd></div>
+    </dl>
+  </section>
+</main>
+
+<button class="button whatsapp" id="whatsapp" type="button">Ask on WhatsApp</button>
+
+<dialog id="preview" aria-labelledby="preview-title">
+  <h2 id="preview-title">What the college would receive</h2>
+  <p class="bubble" id="preview-message"></p>
+  <p><strong>Nothing was sent.</strong> On the finished site, this message would open in WhatsApp, ready to send to <span class="number" id="preview-number"></span>.</p>
+  <form method="dialog"><button class="button">Close</button></form>
+</dialog>
+
+<script src="details.js"></script>
+<script src="enquiry.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Ufanisi Beauty College: pitch demo design
 
-Status: awaiting approval
+Status: approved and built
 
 ## Why
 Show Ufanisi Beauty College (Zimmerman, Nairobi) what its own website could be, so

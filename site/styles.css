@@ -1,0 +1,106 @@
+@font-face { font-family: "Bowlby One"; src: url(fonts/bowlby-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Swap these for the college's own colours. braids.svg has its own copies. */
+:root {
+  --marigold: #ffb81c;
+  --plum: #3b0a2a;
+  --hibiscus: #c4124f;
+  --blush: #fde3e8;
+  --white: #fff;
+  --display: "Bowlby One", "Arial Black", sans-serif;
+  --body: "Alegreya Sans", "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4rem; }
+body { margin: 0; background: var(--white); color: var(--plum); font: 400 1.25rem/1.45 var(--body); padding-bottom: 5.5rem; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: min(10.6vw, 4.9rem); text-wrap: wrap; }
+h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); }
+p { margin: 1rem 0 0; max-width: 34em; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; box-shadow: 0 0 0 3px var(--white); }
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; z-index: 5; background: var(--white); padding: .5rem 1rem; }
+.skip:focus { left: 0; }
+
+.proposal { position: sticky; top: 0; z-index: 3; margin: 0; max-width: none; padding: .5rem 1rem; background: var(--plum); color: var(--white); text-align: center; text-wrap: balance; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+
+/* Hero */
+.hero { background: var(--marigold); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem; }
+.name { font: 400 1.15rem/1.8 var(--display); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
+nav a { padding-block: .45rem; font-weight: 700; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero-text p { font-size: 1.4rem; line-height: 1.35; max-width: 25em; }
+.hero-body { padding-top: 1.5rem; }
+.actions { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.75rem; }
+.braids { display: block; width: min(100%, 24rem); height: auto; margin: 2rem auto 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .braids { animation: plait 1.6s cubic-bezier(.4, 0, .3, 1) both; }
+  @keyframes plait { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  html { scroll-behavior: smooth; }
+}
+
+.button { display: inline-block; border: 0; border-radius: 999px; padding: .75rem 1.6rem; background: var(--hibiscus); color: var(--white); font: 700 1.25rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.button:hover { background: var(--plum); }
+.button:disabled { background: #7d6673; cursor: not-allowed; }
+.plain { font-weight: 700; }
+
+/* Sections */
+main > section { padding-block: 5rem; }
+.split { display: grid; gap: 2rem; }
+.facts { margin: 0; }
+.facts div { padding-block: .9rem; border-bottom: 2px solid var(--plum); }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+.prices div { display: flex; justify-content: space-between; gap: 1rem; }
+.prices dd { text-align: right; }
+.fees { background: var(--blush); }
+.intake { font-size: 1.4rem; }
+#phones > * { display: block; width: fit-content; }
+address { margin-top: 1rem; font-size: 1.4rem; font-style: normal; line-height: 1.35; }
+
+/* Gallery: five nail shapes */
+.nails { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.4rem, 2vw, 1.75rem); list-style: none; margin: 2.5rem 0 0; padding: 0; align-items: end; }
+.nails li { display: flex; align-items: end; justify-content: center; aspect-ratio: 1 / 2.1; padding-bottom: 14%; overflow: hidden; text-align: center; font-weight: 700; font-size: clamp(.95rem, .7rem + 1vw, 1.25rem); line-height: 1.1; border-radius: 50% 50% 38% 38% / 34% 34% 14% 14%; background: var(--hibiscus); color: var(--white); }
+.nails li:nth-child(5n + 2) { background: var(--marigold); color: var(--plum); border-radius: 50% 50% 38% 38% / 60% 60% 14% 14%; }
+.nails li:nth-child(5n + 3) { background: var(--plum); border-radius: 18% 18% 38% 38% / 8% 8% 14% 14%; }
+.nails li:nth-child(5n + 4) { background: var(--blush); color: var(--plum); border-radius: 50% 50% 38% 38% / 60% 60% 14% 14%; }
+.nails li:has(img) { padding: 0; }
+.nails img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Apply */
+.apply { background: var(--plum); color: var(--white); }
+.apply :focus-visible { outline-color: var(--marigold); box-shadow: none; }
+#apply-form > p { margin: 0 0 1.25rem; }
+.field { margin-bottom: 1.25rem; }
+label { display: block; font-weight: 700; margin-bottom: .3rem; }
+input, textarea { width: 100%; border: 2px solid var(--white); border-radius: .5rem; padding: .7rem .8rem; background: var(--white); color: var(--plum); font: inherit; }
+textarea { resize: vertical; display: block; }
+[aria-invalid] { border-color: var(--marigold); box-shadow: 0 0 0 2px var(--marigold); }
+.error { margin-top: .35rem; color: var(--marigold); font-weight: 700; }
+.error:empty { display: none; }
+.apply .button:hover:enabled { background: var(--marigold); color: var(--plum); }
+
+.whatsapp { position: fixed; right: 1rem; bottom: 1rem; z-index: 2; box-shadow: 0 0 0 3px var(--white); }
+
+dialog { width: min(100% - 2rem, 30rem); border: 0; border-radius: 1rem; padding: 1.75rem; color: var(--plum); }
+dialog::backdrop { background: rgb(59 10 42 / .75); }
+dialog h2 { font-size: 1.6rem; }
+dialog form { margin-top: 1.25rem; }
+.number { white-space: nowrap; }
+.bubble { padding: 1rem 1.1rem; border-radius: 1rem 1rem .2rem 1rem; background: var(--blush); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (min-width: 56rem) {
+  .split { grid-template-columns: 5fr 6fr; gap: 5rem; }
+  h1 { font-size: min(6.1vw, 5rem); }
+  .hero-body { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; }
+  .hero-text { padding-block: 2.5rem 6rem; }
+  .braids { width: 100%; max-width: 29rem; margin: 0 0 0 auto; align-self: end; }
+  main > section { padding-block: 7rem; }
+  .nails li { aspect-ratio: 1 / 1.75; }
+}
